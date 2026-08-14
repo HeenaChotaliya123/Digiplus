@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DigiPlus — AI-Powered Service Desk</title>
+  <meta name="description" content="AI-powered IT support service desk. Submit, track, and resolve support incidents with AI-assisted analysis and a built-in knowledge base." />
+  <meta name="keywords" content="service desk, IT support, helpdesk, AI, incident management" />
+  <meta name="author" content="DigiPlus" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="DigiPlus — AI-Powered Service Desk" />
+  <meta property="og:description" content="Submit and manage IT support tickets with AI-powered analysis." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (emoji fallback) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎫</text></svg>" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── App Wrapper ────────────────────────────────────────────────── -->
+  <div class="app-wrapper">
+
+    <!-- ─── Navbar ──────────────────────────────────────────────────── -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <a href="#" class="nav-brand" onclick="navigate('dashboard'); return false;" id="brand-link">
+        <div class="brand-icon" aria-hidden="true">🎫</div>
+        <div>
+          DigiPlus
+          <span class="brand-sub">AI Service Desk</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <button class="nav-link active" id="nav-dashboard" aria-label="View dashboard">
+          📋 Dashboard
+        </button>
+        <button class="nav-link" id="nav-new" aria-label="Submit new ticket">
+          ➕ New Ticket
+        </button>
+        <button class="nav-settings" id="nav-settings" aria-label="API settings" title="API Settings">
+          ⚙️
+        </button>
+      </div>
+    </nav>
+
+    <!-- ─── Main Content ─────────────────────────────────────────────── -->
+    <main class="main-content" id="main-content" role="main" aria-live="polite">
+      <!-- Rendered by JavaScript -->
+      <div class="empty-state">
+        <div class="empty-icon">⏳</div>
+        <p>Loading…</p>
+      </div>
+    </main>
+
+    <!-- ─── Footer ──────────────────────────────────────────────────── -->
+    <footer class="footer">
+      DigiPlus AI Service Desk &mdash; DJSCE Placements Assignment &mdash; Built with 💜 + Gemini AI
+    </footer>
+
+  </div>
+
+  <!-- ─── API Key Modal ─────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-label"></div>
+
+  <div class="modal" id="api-modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title-label">🔑 Gemini API Key</h2>
+      <button class="modal-close" id="close-modal" aria-label="Close modal">✕</button>
+    </div>
+
+    <p class="modal-hint">
+      Enter your free Google Gemini API key to enable full AI analysis.<br />
+      Get one at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.
+      Your key is stored only in your browser (localStorage) — never sent anywhere except Google's API.
+    </p>
+
+    <div class="form-group">
+      <label class="form-label" for="api-key-input">API Key</label>
+      <input
+        id="api-key-input"
+        type="password"
+        class="form-input"
+        placeholder="AIza…"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-outline" id="clear-api-key">Clear Key</button>
+      <button class="btn-primary" id="save-api-key">Save Key</button>
+    </div>
+  </div>
+
+  <!-- ─── Toast Notification ───────────────────────────────────────── -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <!-- ─── Scripts ─────────────────────────────────────────────────── -->
+  <script src="kb.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
